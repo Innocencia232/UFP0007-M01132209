@@ -41,5 +41,20 @@ print(laptop1.dueDate)
 print(laptop1. RAM)
 print(laptop1.brandName)
 
+class ArduinoKit(Equipment):
+    def __init__(self, equipmentName, equipmentID, dueDate, boardType, components):
+        super().__init__(equipmentName, equipmentID, dueDate)
+
+        self.boardType = boardType
+        self.components = components
+
+arduinokit1 = ArduinoKit("Arduino kit", "A225", (2026, 11, 29), "Uno", "LEDS and resistors")
+print(arduinokit1.equipmentName)
+print(arduinokit1.equipmentID)
+print(arduinokit1.dueDate)
+print(arduinokit1.boardType)
+print(arduinokit1.components)
+arduinokit1.check_overDue((2026, 11, 21))
+
 
 
