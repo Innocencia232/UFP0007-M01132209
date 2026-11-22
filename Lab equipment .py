@@ -24,7 +24,7 @@ class Equipment:
         if self.__returned == False and self.__dueDate < today:
             print(self.__equipmentName, "is overdue")
 
-equipment1= Equipment(155, "cannon printer", (2026, 11, 8))
+equipment1= Equipment("cannon printer", 155, (2026, 11, 8))
 print(equipment1.get_equipmentID())
 print(equipment1.get_equipmentName())
 print(equipment1.set_returned(False))
@@ -70,6 +70,31 @@ print(arduinokit1.get_dueDate())
 print(arduinokit1.get_boardType())
 print(arduinokit1.get_components())
 arduinokit1.check_overDue((2026, 11, 21))
+
+equipment =  [
+    Equipment("cannon printer", 155, (2026, 11, 8)),
+    Laptop("Dell laptop", "L225", (2026, 11, 29), "30GB", "Dell"),
+    ArduinoKit("Arduino kit", "A225", (2026, 11, 29), "Uno", "LEDS and resistors"),
+]
+for e in equipment:
+    print(f"{e.get_equipmentName()}: {e.get_equipmentID()} - is due: {e.get_dueDate()} ")
+
+    def find_equipment(equipment, equipmentName):
+        for e in equipment:
+            if e.get_equipmentName().lower() == equipmentName.lower():
+               return e
+        return None
+
+    found = find_equipment(equipment, "Dell laptop")
+    if found is None:
+        print("Not found")
+    else:
+      print(f"Found: {found.get_equipmentName()}: {found.get_equipmentID()} -is due: {found.get_dueDate()}")
+        
+
+
+ 
+
 
 
 
