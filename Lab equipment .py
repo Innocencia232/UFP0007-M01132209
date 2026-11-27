@@ -89,12 +89,4 @@ for e in equipment:
     if found is None:
         print("Not found")
     else:
-      print(f"Found: {found.get_equipmentName()}: {found.get_equipmentID()} -is due: {found.get_dueDate()}")
-        
-
-
- 
-
-
-
-
+      print(f"Found: {found.get_equipmentName()}: {found.get_equipmentID()}")

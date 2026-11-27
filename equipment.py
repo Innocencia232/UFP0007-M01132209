@@ -19,10 +19,13 @@ class Equipment:
             self.__returned = status
             return True
         return False
-    
+
     def check_overDue(self, today):
         if self.__returned == False and self.__dueDate < today:
             print(self.__equipmentName, "is overdue")
+
+    def to_row(self):
+        return["equipment", self.get_equipmentName(), self.get_equipmentID(), self.get_dueDate()]
 
 
 class Laptop(Equipment):
@@ -38,6 +41,9 @@ class Laptop(Equipment):
     def get_brandName(self):
         return self.__brandName
 
+    def to_row(self):
+        return["laptop", self.get_equipmentName(), self.get_equipmentID(), self.get_dueDate(), self.get_RAM(), self.get_brandName()]
+
 
 class ArduinoKit(Equipment):
     def __init__(self, equipmentName, equipmentID, dueDate, boardType, components):
@@ -50,4 +56,7 @@ class ArduinoKit(Equipment):
         return self.__boardType 
 
     def get_components(self):
-        return self.__components     
+        return self.__components   
+
+    def to_row(self):
+        return["arduinokit", self.get_equipmentName(), self.get_equipmentID(), self.get_dueDate(), self.get_boardType(), self.get_components()]  

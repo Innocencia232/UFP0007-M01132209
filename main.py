@@ -1,8 +1,16 @@
+import csv
 from  equipment import Equipment, Laptop, ArduinoKit
+FILENAME = "equipment.csv"
 
 def show_all(equipment):
     for e in equipment :
         print(f"{e.get_equipmentName()}: {e.get_equipmentID()}: is due{e.get_dueDate()}")
+
+def save_equipment(equipment, filename):
+    with open(filename, "w", newline="")as f:
+        writer = csv.writer(f)
+        for e in equipment:
+         writer.writerow(e.to_row())
 
 def main():
     equipment = [
@@ -24,6 +32,8 @@ def main():
                     print(e.get_equipmentName())
                     print(e.get_equipmentID())
         elif choice == "0":
+            save_equipment(equipment, FILENAME)
+            print("equipment saved:", len(equipment))
             break
         else:
             print("Please choose 1, 2 or 0")
