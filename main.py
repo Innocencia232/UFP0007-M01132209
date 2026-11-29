@@ -12,11 +12,30 @@ def save_equipment(equipment, filename):
         for e in equipment:
          writer.writerow(e.to_row())
 
+def make_equipment(row):
+    equipmentName,equipmentID,dueDate = row[1], row[2], row[3]
+    if row[0] == "Laptop":
+        RAM, brandName = row[4]
+        return Laptop(equipmentName, equipmentID, dueDate, RAM, brandName)
+    elif row[0] == "ArduinoKit":
+        boardType, components = row[4]
+        return ArduinoKit(equipmentName, equipmentID, dueDate, boardType, components)
+    else:
+        return Equipment(equipmentName, equipmentID, dueDate)
+
+def load_equipment(filename):
+    equipment = []
+    try:
+     with open(filename, newline="")as f:
+         for row in csv.reader(f):
+             equipment.append(make_equipment(row))
+    except FileNotFoundError:
+        print("No saved equipment yet.")
+    return equipment
+
+
 def main():
-    equipment = [
-        Laptop("Dell laptop", "L225", (2026, 11, 29), "30GB", "Dell"), 
-        ArduinoKit("Arduino kit", "A225", (2026, 11, 29), "Uno", "LEDS and resistors")
-        ]
+    equipment = load_equipment(FILENAME) #load at the start
 
     while True:
         print("\n Lab Equipment Management System")
