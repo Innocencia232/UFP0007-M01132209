@@ -4,11 +4,11 @@ FILENAME = "equipment.csv"
 
 def show_all(equipment):
     for e in equipment :
-        if e.get_dueDate() is None:
-            due = "No due date"
+        if e.get_dueDate() is None or str(e.get_dueDate()).strip() == "":
+            due = "Available"
         else:
-            due = e.get_dueDate()
-        print(f"{e.get_equipmentName()}: {e.get_equipmentID()}: is due{e.get_dueDate()}")
+            due = "Borrowed - due " + str(e.get_dueDate())
+        print(f"{e.get_equipmentName()}: {e.get_equipmentID()}: - {due} ")
 
 def save_equipment(equipment, filename):
     with open(filename, "w", newline="")as f:
@@ -17,8 +17,12 @@ def save_equipment(equipment, filename):
          writer.writerow(e.to_row())
 
 def display_equipment(equipment_list):
-    for equipment in equipment_list:
-        equipment.display()
+    for e in equipment_list:
+        if e.get_dueDate() is None:
+            status = "Available"
+        else:
+            status = "Borrowed - due " + str(e.get_dueDate())
+        print(f"{e.get_equipmentName()}: {e.get_equipmentID()}: - {status}")
         
 
 def make_equipment(row):
@@ -108,7 +112,7 @@ def main():
         choice = ask("choice: ", 0, 3)
         if choice is None:
             continue
-        if choice == 1:
+        elif choice == 1:
             print("view all selected")
             show_all(equipment)
         elif choice == 2:
