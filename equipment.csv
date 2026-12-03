@@ -1,2 +1,12 @@
-laptop,Dell laptop,L225,"(2026, 11, 29)",30GB,Dell
-arduinokit,Arduino kit,A225,"(2026, 11, 29)",Uno,LEDS and resistors
+laptop,Dell laptop,L225,2026-11-29,30GB,Dell
+equipment,Arduino kit,A225,2026-11-29,,
+laptop,HP laptop,L334,2026-11-29, 30GB, HP
+laptop,Lenovo laptop,L446, ,30GB,Lenovo
+equipment,Arduino kit,A334, ,,
+laptop,HP laptop,L665, ,30GB,HP
+laptop,Dell laptop,L554, ,45GB,Dell
+equipment,Cannon printer,P334,,,
+equipment,HP printer,P321,,,
+equipment,Epson projector,P443,,,
+equipment,Samsung projector,P554,,,
+laptop,Lenovo laptop,L009,,30GB,Lenovo
