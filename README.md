@@ -10,7 +10,7 @@ A program for UFP0007. It keeps a list of equipment, shows loaned ones and overd
 4. Type python main.py and press enter in the terminal.
 
 ## Files
-1. main.py   #contains the menu and functions that enable the options to work.
+1. main.py   #contains the menu and functions that enable options to work.
 2. Lab equipment.py     #contains all classes and a list and search function. 
 3. equipment.py       #contains all classes with their to row functions.
 4. debugger.py     #contains a debugging test.
